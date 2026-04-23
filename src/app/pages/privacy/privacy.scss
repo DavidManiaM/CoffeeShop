@@ -1,0 +1,27 @@
+.legal-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--space-2xl);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.updated {
+  margin: var(--space-sm) 0 var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.legal-container h2 {
+  margin-top: var(--space-lg);
+  font-size: 1.3rem;
+}
+
+.legal-container p {
+  margin-top: var(--space-sm);
+}

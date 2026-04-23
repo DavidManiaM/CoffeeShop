@@ -1,0 +1,36 @@
+<article class="coffee-card card">
+  <div class="image-wrap">
+    <img
+      [src]="coffee().imageUrl"
+      [alt]="coffee().name"
+      loading="lazy"
+      width="600"
+      height="420"
+    />
+
+    @if (coffee().featured) {
+      <span class="featured-tag">Featured</span>
+    }
+  </div>
+
+  <div class="card-content">
+    <h3>{{ coffee().name }}</h3>
+    <p>{{ coffee().description }}</p>
+
+    <div class="card-footer">
+      <span class="price">{{ coffee().price | currency: 'USD' }}</span>
+      <button
+        type="button"
+        class="btn btn-primary btn-sm add-btn"
+        [class.is-added]="addedRecently()"
+        (click)="onAddToCart()"
+      >
+        @if (addedRecently()) {
+          Added
+        } @else {
+          Add to cart
+        }
+      </button>
+    </div>
+  </div>
+</article>

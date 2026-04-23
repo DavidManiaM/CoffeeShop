@@ -1,0 +1,96 @@
+<section class="section contact-page animate-fade-in">
+  <div class="container">
+    <header class="contact-header">
+      <p class="eyebrow">Contact Us</p>
+      <h1>Plan your next coffee experience.</h1>
+      <p>Reach out for private tastings, event bookings, or wholesale partnerships.</p>
+    </header>
+
+    @if (formSubmitted()) {
+      <div class="card success-state" role="status" aria-live="polite">
+        <h2>Message sent successfully</h2>
+        <p>Thanks for reaching out. We will reply within one business day.</p>
+        <button type="button" class="btn btn-secondary" (click)="resetFormState()">
+          Send Another Message
+        </button>
+      </div>
+    } @else {
+      <form class="card contact-form" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="name">Full name</label>
+          <input
+            id="name"
+            type="text"
+            class="form-input"
+            [class.invalid]="hasError('name', 'required') || hasError('name', 'minlength')"
+            formControlName="name"
+          />
+          @if (hasError('name', 'required')) {
+            <span class="form-error">Name is required.</span>
+          } @else if (hasError('name', 'minlength')) {
+            <span class="form-error">Name must be at least 2 characters.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            class="form-input"
+            [class.invalid]="hasError('email', 'required') || hasError('email', 'email')"
+            formControlName="email"
+          />
+          @if (hasError('email', 'required')) {
+            <span class="form-error">Email is required.</span>
+          } @else if (hasError('email', 'email')) {
+            <span class="form-error">Enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone number</label>
+          <input
+            id="phone"
+            type="tel"
+            class="form-input"
+            [class.invalid]="hasError('phone', 'required') || hasError('phone', 'invalidPhone')"
+            formControlName="phone"
+          />
+          @if (hasError('phone', 'required')) {
+            <span class="form-error">Phone number is required.</span>
+          } @else if (hasError('phone', 'invalidPhone')) {
+            <span class="form-error">Use a valid phone number format.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea
+            id="message"
+            class="form-input"
+            [class.invalid]="
+              hasError('message', 'required') ||
+              hasError('message', 'minlength') ||
+              hasError('message', 'maxlength') ||
+              hasError('message', 'profanity')
+            "
+            formControlName="message"
+          ></textarea>
+          <p class="char-count">{{ remainingCharacters() }} characters remaining</p>
+          @if (hasError('message', 'required')) {
+            <span class="form-error">Message is required.</span>
+          } @else if (hasError('message', 'minlength')) {
+            <span class="form-error">Message must be at least 20 characters.</span>
+          } @else if (hasError('message', 'maxlength')) {
+            <span class="form-error">Message cannot exceed 320 characters.</span>
+          } @else if (hasError('message', 'profanity')) {
+            <span class="form-error">Please remove blocked terms: {{ blockedTerms() }}.</span>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Message</button>
+      </form>
+    }
+  </div>
+</section>

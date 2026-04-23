@@ -1,0 +1,56 @@
+<section class="section menu-page animate-fade-in">
+  <div class="container">
+    <header class="menu-header">
+      <p class="eyebrow">Freshly Roasted</p>
+      <h1>Our Coffee Menu</h1>
+      <p>Choose your brew style, discover tasting notes, and build your order.</p>
+    </header>
+
+    <div class="menu-filters card">
+      <div class="category-list" role="tablist" aria-label="Coffee categories">
+        @for (category of categories; track category.value) {
+          <button
+            type="button"
+            class="filter-pill"
+            [class.is-active]="activeCategory() === category.value"
+            (click)="setCategory(category.value)"
+          >
+            {{ category.label }}
+          </button>
+        }
+      </div>
+
+      <label class="form-label" for="search-input">Search by coffee name</label>
+      <input
+        id="search-input"
+        type="search"
+        class="form-input"
+        placeholder="Try: velvet, maple, nitro..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchTermChange($event)"
+      />
+
+      <p class="result-summary">
+        Showing {{ resultCount() }} result{{ resultCount() === 1 ? '' : 's' }}.
+      </p>
+    </div>
+
+    @if (filteredCoffees$ | async; as coffees) {
+      @if (coffees.length > 0) {
+        <div class="menu-grid stagger-children">
+          @for (coffee of coffees; track coffee.id) {
+            <app-coffee-card [coffee]="coffee" (addToCart)="addCoffeeToCart($event)" />
+          }
+        </div>
+      } @else {
+        <div class="empty-state card">
+          <h2>No coffees found</h2>
+          <p>Try another category or clear your search text.</p>
+          <button type="button" class="btn btn-secondary" (click)="setCategory('all')">
+            Reset Filters
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

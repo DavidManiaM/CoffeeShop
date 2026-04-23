@@ -1,0 +1,92 @@
+<section class="section cart-page animate-fade-in">
+  <div class="container">
+    <header class="cart-header">
+      <h1>Your Cart</h1>
+      <p>Review your selection before checkout.</p>
+    </header>
+
+    @if (showUndoNotice()) {
+      <div class="undo-banner card" role="status" aria-live="polite">
+        <p>{{ removedItemName() }} removed from cart.</p>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="undoRemove()">
+          Undo
+        </button>
+      </div>
+    }
+
+    @if (cartItems$ | async; as items) {
+      @if (items.length === 0) {
+        <div class="card empty-state">
+          <h2>Your cart is empty</h2>
+          <p>Add your favorite coffee from the menu to get started.</p>
+          <button type="button" class="btn btn-primary" (click)="navigateToMenu()">
+            Browse Menu
+          </button>
+        </div>
+      } @else {
+        <div class="cart-layout">
+          <div class="cart-items card">
+            @for (item of items; track item.coffee.id) {
+              <article class="cart-item">
+                <img
+                  [src]="item.coffee.imageUrl"
+                  [alt]="item.coffee.name"
+                  width="140"
+                  height="110"
+                  loading="lazy"
+                />
+                <div class="item-meta">
+                  <h2>{{ item.coffee.name }}</h2>
+                  <p>{{ item.coffee.price | currency: 'USD' }} each</p>
+                  <button type="button" class="remove" (click)="removeItem(item)">
+                    Remove
+                  </button>
+                </div>
+                <div class="quantity-controls" aria-label="Quantity controls">
+                  <button type="button" (click)="decreaseQuantity(item)">-</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" (click)="increaseQuantity(item)">+</button>
+                </div>
+              </article>
+            }
+          </div>
+
+          <aside class="cart-summary card">
+            <h2>Order Summary</h2>
+            <p>{{ cartCount() }} item{{ cartCount() === 1 ? '' : 's' }}</p>
+
+            <div class="shipping-box">
+              @if (shippingRemaining() > 0) {
+                <p>
+                  Spend {{ shippingRemaining() | currency: 'USD' }} more to unlock free delivery.
+                </p>
+              } @else {
+                <p class="shipping-success">Free delivery unlocked.</p>
+              }
+
+              <div class="shipping-track" aria-hidden="true">
+                <span class="shipping-fill" [style.width.%]="shippingProgress()"></span>
+              </div>
+            </div>
+
+            @if (cartTotal$ | async; as total) {
+              <div class="total-row">
+                <span>Total</span>
+                <strong>{{ total | currency: 'USD' }}</strong>
+              </div>
+            }
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" (click)="navigateToCheckout()">
+                Proceed to Checkout
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" (click)="clearCart()">
+                Clear Cart
+              </button>
+            </div>
+          </aside>
+        </div>
+      }
+    }
+  </div>
+</section>

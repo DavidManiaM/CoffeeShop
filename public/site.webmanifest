@@ -1,0 +1,16 @@
+{
+  "name": "Brewed Awakening",
+  "short_name": "Brewed",
+  "description": "Specialty coffee and seasonal brews.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5E6D3",
+  "theme_color": "#1A0E0A",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+.coffee-card {
+  display: grid;
+  height: 100%;
+}
+
+.image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.coffee-card:hover img {
+  transform: scale(1.06);
+}
+
+.featured-tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  background: linear-gradient(135deg, var(--color-gold), var(--color-accent));
+  color: var(--color-white);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.card-content {
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.card-content h3 {
+  font-size: 1.3rem;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.price {
+  color: var(--color-brown);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.add-btn {
+  min-width: 118px;
+}
+
+.add-btn.is-added {
+  background: linear-gradient(135deg, var(--color-success), #6fa15f);
+  box-shadow: 0 6px 16px rgba(74, 124, 89, 0.32);
+}

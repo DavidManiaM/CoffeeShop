@@ -1,0 +1,202 @@
+<section class="section checkout-page animate-fade-in">
+  <div class="container">
+    <header class="checkout-header">
+      <p class="eyebrow">Secure Checkout</p>
+      <h1>Finish your order</h1>
+      <p>Delivery details, payment preference, and final order confirmation.</p>
+    </header>
+
+    @if (orderPlaced()) {
+      <article class="card order-success" role="status" aria-live="polite">
+        <h2>Order confirmed</h2>
+        <p>Your coffee is now being prepared.</p>
+        <p class="order-ref">Reference: {{ orderReference() }}</p>
+        <p class="order-total">Paid: {{ placedTotal() | currency: 'USD' }}</p>
+        <button type="button" class="btn btn-primary" (click)="navigateToMenu()">
+          Continue Shopping
+        </button>
+      </article>
+    } @else {
+      @if (cartItems$ | async; as items) {
+        @if (items.length === 0) {
+          <article class="card checkout-empty">
+            <h2>Your cart is empty</h2>
+            <p>Add at least one coffee before checking out.</p>
+            <button type="button" class="btn btn-primary" (click)="navigateToMenu()">
+              Browse Menu
+            </button>
+          </article>
+        } @else {
+          <div class="checkout-layout">
+            <form class="card checkout-form" [formGroup]="checkoutForm" (ngSubmit)="submitOrder()" novalidate>
+              <div class="form-head">
+                <h2>Customer Details</h2>
+                @if (draftSaved()) {
+                  <span class="draft-indicator">Draft saved</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="full-name">Full name</label>
+                <input
+                  id="full-name"
+                  class="form-input"
+                  type="text"
+                  formControlName="fullName"
+                  [class.invalid]="hasError('fullName', 'required') || hasError('fullName', 'minlength')"
+                />
+                @if (hasError('fullName', 'required')) {
+                  <span class="form-error">Full name is required.</span>
+                } @else if (hasError('fullName', 'minlength')) {
+                  <span class="form-error">Enter at least 2 characters.</span>
+                }
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkout-email">Email address</label>
+                  <input
+                    id="checkout-email"
+                    class="form-input"
+                    type="email"
+                    formControlName="email"
+                    [class.invalid]="hasError('email', 'required') || hasError('email', 'email')"
+                  />
+                  @if (hasError('email', 'required')) {
+                    <span class="form-error">Email is required.</span>
+                  } @else if (hasError('email', 'email')) {
+                    <span class="form-error">Please enter a valid email.</span>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="checkout-phone">Phone</label>
+                  <input
+                    id="checkout-phone"
+                    class="form-input"
+                    type="tel"
+                    formControlName="phone"
+                    [class.invalid]="hasError('phone', 'required') || hasError('phone', 'invalidPhone')"
+                  />
+                  @if (hasError('phone', 'required')) {
+                    <span class="form-error">Phone is required.</span>
+                  } @else if (hasError('phone', 'invalidPhone')) {
+                    <span class="form-error">Use a valid phone format.</span>
+                  }
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="checkout-address">Address</label>
+                <input
+                  id="checkout-address"
+                  class="form-input"
+                  type="text"
+                  formControlName="address"
+                  [class.invalid]="hasError('address', 'required') || hasError('address', 'minlength')"
+                />
+                @if (hasError('address', 'required')) {
+                  <span class="form-error">Address is required.</span>
+                } @else if (hasError('address', 'minlength')) {
+                  <span class="form-error">Address should be at least 8 characters.</span>
+                }
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkout-city">City</label>
+                  <input
+                    id="checkout-city"
+                    class="form-input"
+                    type="text"
+                    formControlName="city"
+                    [class.invalid]="hasError('city', 'required')"
+                  />
+                  @if (hasError('city', 'required')) {
+                    <span class="form-error">City is required.</span>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="checkout-postal">Postal code</label>
+                  <input
+                    id="checkout-postal"
+                    class="form-input"
+                    type="text"
+                    formControlName="postalCode"
+                    [class.invalid]="hasError('postalCode', 'required') || hasError('postalCode', 'pattern')"
+                  />
+                  @if (hasError('postalCode', 'required')) {
+                    <span class="form-error">Postal code is required.</span>
+                  } @else if (hasError('postalCode', 'pattern')) {
+                    <span class="form-error">Use 4-10 letters or digits.</span>
+                  }
+                </div>
+              </div>
+
+              <fieldset class="payment-options">
+                <legend class="form-label">Payment method</legend>
+                <label>
+                  <input type="radio" formControlName="paymentMethod" value="card" />
+                  Card on delivery
+                </label>
+                <label>
+                  <input type="radio" formControlName="paymentMethod" value="cash" />
+                  Cash on delivery
+                </label>
+                <label>
+                  <input type="radio" formControlName="paymentMethod" value="transfer" />
+                  Instant bank transfer
+                </label>
+              </fieldset>
+
+              <div class="form-group">
+                <label class="form-label" for="checkout-notes">Order notes (optional)</label>
+                <textarea
+                  id="checkout-notes"
+                  class="form-input"
+                  formControlName="notes"
+                  [class.invalid]="hasError('notes', 'maxlength')"
+                ></textarea>
+                <p class="notes-count">{{ notesLength() }}/180</p>
+                @if (hasError('notes', 'maxlength')) {
+                  <span class="form-error">Maximum 180 characters.</span>
+                }
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="navigateToCart()">
+                  Back to Cart
+                </button>
+                <button type="submit" class="btn btn-primary">Place Order</button>
+              </div>
+            </form>
+
+            <aside class="card order-summary">
+              <h2>Order Summary</h2>
+              <p class="item-count">{{ cartCount() }} item{{ cartCount() === 1 ? '' : 's' }}</p>
+              <ul>
+                @for (item of items; track item.coffee.id) {
+                  <li>
+                    <span>{{ item.coffee.name }} x{{ item.quantity }}</span>
+                    <strong>{{ item.coffee.price * item.quantity | currency: 'USD' }}</strong>
+                  </li>
+                }
+              </ul>
+
+              @if (cartTotal$ | async; as total) {
+                <div class="total-row">
+                  <span>Total</span>
+                  <strong>{{ total | currency: 'USD' }}</strong>
+                </div>
+              }
+
+              <p class="secure-note">Encrypted checkout and order confirmation by email.</p>
+              <p class="eta-note">Estimated delivery: 20-35 minutes after confirmation.</p>
+            </aside>
+          </div>
+        }
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<header class="site-header">
+  <div class="container nav-shell">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Brewed Awakening home">
+      Brewed Awakening
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="main-menu"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      id="main-menu"
+      class="main-nav"
+      [class.is-open]="isMenuOpen()"
+      aria-label="Main navigation"
+    >
+      <a
+        routerLink="/"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="is-active"
+        (click)="closeMenu()"
+      >
+        Home
+      </a>
+      <a routerLink="/menu" routerLinkActive="is-active" (click)="closeMenu()">Menu</a>
+      <a routerLink="/about" routerLinkActive="is-active" (click)="closeMenu()">About</a>
+      <a routerLink="/contact" routerLinkActive="is-active" (click)="closeMenu()">Contact</a>
+      <a routerLink="/checkout" routerLinkActive="is-active" (click)="closeMenu()">Checkout</a>
+      <a routerLink="/cart" routerLinkActive="is-active" class="cart-link" (click)="closeMenu()">
+        Cart
+        @if (cartCount() > 0) {
+          <span class="badge" [class.badge-pulse]="cartPulse()">{{ cartCount() }}</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>

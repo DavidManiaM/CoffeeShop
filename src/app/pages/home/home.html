@@ -1,0 +1,45 @@
+<section class="hero section">
+  <div class="container hero-layout">
+    <div class="hero-copy animate-fade-in-up">
+      <p class="eyebrow">Curated Daily</p>
+      <h1>Crafted Coffee for Slow Mornings and Bold Ideas.</h1>
+      <p>
+        Explore artisan blends, seasonal favorites, and precision brewed classics from
+        our award-winning baristas.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" routerLink="/menu">Explore Menu</a>
+        <a class="btn btn-secondary btn-lg" routerLink="/contact">Reserve a Table</a>
+      </div>
+    </div>
+
+    <div class="hero-visual animate-scale-in" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="hero-card card">
+        <h3>House Signature</h3>
+        <p>Maple Oat Latte with cinnamon foam and caramel drizzle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section featured">
+  <div class="container">
+    <h2 class="section-title">Featured Coffees</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Freshly highlighted favorites this week, selected by our head roaster.
+    </p>
+
+    @if (showFeatured()) {
+      @if (featuredCoffees$ | async; as coffees) {
+        <div class="featured-grid stagger-children">
+          @for (coffee of coffees; track coffee.id) {
+            <app-coffee-card [coffee]="coffee" (addToCart)="addToCart($event)" />
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,17 @@
+@if (isVisible()) {
+  <aside class="cart-toast animate-scale-in" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-icon" aria-hidden="true">+</div>
+    <div class="toast-copy">
+      <strong>Added to cart</strong>
+      <p>{{ coffeeName() }}</p>
+    </div>
+    <button
+      type="button"
+      class="toast-dismiss"
+      aria-label="Dismiss cart notification"
+      (click)="dismiss()"
+    >
+      x
+    </button>
+  </aside>
+}

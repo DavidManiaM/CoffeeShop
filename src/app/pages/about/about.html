@@ -1,0 +1,25 @@
+<section class="section about-page animate-fade-in">
+  <div class="container about-layout">
+    <div class="about-copy">
+      <p class="eyebrow">Our Story</p>
+      <h1>Brewed Awakening began as a tiny neighborhood roastery.</h1>
+      <p>
+        What started with one handcrafted roaster is now a specialty coffee studio where
+        each cup is designed for clarity, comfort, and character.
+      </p>
+      <p>
+        We partner with producers who prioritize quality and sustainability, and we roast
+        to highlight each origin's natural flavor profile.
+      </p>
+    </div>
+
+    <div class="value-grid">
+      @for (value of values; track value.title) {
+        <article class="card value-card">
+          <h2>{{ value.title }}</h2>
+          <p>{{ value.detail }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
